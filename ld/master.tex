@@ -1,0 +1,60 @@
+\documentclass[12pt,a4paper,openany]{book}
+
+\input{layout.tex}
+
+\newcommand{\BookChapter}[3]{%
+  \def\CurrentChapterTitle{#2}%
+  \setcounter{chapter}{\numexpr#1-1\relax}%
+  \chapter{#2}%
+  \input{.build/chapters/#3.tex}%
+}
+
+\begin{document}
+\pagenumbering{gobble}
+\hypersetup{pageanchor=false}
+\input{title-page.tex}
+
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+{\hypersetup{hidelinks}\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+
+\part{Compilation}
+\BookChapter{1}{Theoretical Terror Management}{01-theoretical-terror-management}
+\BookChapter{2}{Genesis: The Middle}{02-genesis-or-the-middle}
+\BookChapter{3}{History}{03-history}
+\BookChapter{4}{Foundations}{04-fundamentals}
+\BookChapter{5}{Language}{05-language}
+\BookChapter{6}{Stonewall}{06-stonewall}
+\BookChapter{7}{Diary of a Member}{07-diary-of-a-member}
+\BookChapter{8}{Leaving Marx}{08-leaving-marx}
+\BookChapter{9}{Generi Suis}{09-generi-suis}
+\BookChapter{10}{Comet}{10-comet}
+\BookChapter{11}{Protecting Your Members}{11-protecting-your-members}
+\BookChapter{12}{The Gates of Hell}{12-the-gates-of-hell}
+\BookChapter{13}{Fiddler in the Dark}{13-fiddler-in-the-dark}
+\BookChapter{14}{Speculation (Unsubstantiated)}{14-speculation}
+\BookChapter{15}{K}{15-k}
+\BookChapter{16}{I, Carus: How We Meet the Great Fire}{16-i-carus}
+\BookChapter{17}{TRANSITIV|E|G|O}{17-transitivego}
+
+\part{Assembly}
+\BookChapter{21}{Legal Notes}{21-legal-notes}
+\BookChapter{22}{News}{22-news}
+
+\part{Runtime}
+\BookChapter{36}{Hiding in the Sane's Plight}{36-duality-hyde}
+\BookChapter{38}{Hashing}{38-hashing}
+\BookChapter{40}{Formlessness Follows Function}{40-function-follows-form}
+\BookChapter{42}{Suis Regeni}{42-investigation-6-suis-regeni}
+\BookChapter{43}{Morning Sun}{43-morning-sun}
+\BookChapter{44}{A \& K}{44-age-aka-a&k-aka-radicalize}
+\BookChapter{45}{A Light in the Darkness}{45-a-light-in-the-darkness}
+\BookChapter{46}{Eschatology: Lucifer Quits}{46-eschatology-lucifer-quits}
+\section*{Footnote 1 (unencoded)}
+\input{.build/chapters/46-eschatology-lucifer-quits-footnote-unencoded.tex}
+\BookChapter{47}{Parenting Tricks for Kids}{47-parenting-tricks-for-kids}
+
+\end{document}

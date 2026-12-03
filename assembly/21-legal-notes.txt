@@ -1,0 +1,143 @@
+====================================================================
+
+```literal
+    L(egalitarian)
+    L(egal+it丫日an)
+    L(egal+atin)丫日
+    Legal Latin...(丫日)
+    -------------------
+    L4
+```
+
+    L4. (noun).
+    1. I don't fucking know, maybe the name of some
+    other book somewhere. Whatever it is, this isn't that.
+
+    This is...
+
+====================================================================
+
+    Quod est Licitum est Necessarium:
+
+    Res referenced just now ibidem we just were,
+
+    Per idem res mentioned supra op. cit. in line num...er (ie, 2),
+
+    Sic basically just idem type of res as like semper but quicquid \
+        here they are if anyone cares.
+
+
+       (or equivalently)
+
+
+```literal
+    /**********************************************
+     * Legal Notes (LN)                           *
+     *                                            *
+     * you are not expected to understand this.   *
+     *                                            *
+     * i mean maybe you'll understand it one day  *
+     * if you work really hard and make the same  *
+     * questionable work/life decisions as us but *
+     * aside from that don't worry if it doesn't  *
+     * make sense yet. honestly, that's kind of   *
+     * intentional. don't worry, we promise it    *
+     * makes sense. -legal department (ld)        *
+     *                                            *
+     * ps. no, not that ld dammit stop asking us  *
+     **********************************************/
+```
+
+       (or equivalently)
+
+
+```literal
+              /\~
+        /\   /曰\   /\
+        ==日=======月==
+         ~~        ~~
+          ~~  LN! ~~
+           ~~    ~~
+            ~~  ~~
+             ~ie~
+        LEGAL ~~ NOTES
+             ~so~
+            ~~  ~~
+           ~~um  ~~
+          ~~   ok ~~
+         ~~ i guess~~
+        ==============
+        \  / \GO/ \  /
+         \/   \/   \/*
+```
+
+
+    * Apologies for the fanfare. Just trying to keep ourselves awake.
+      We here at the legal department lead a pretty dreary existence.
+      Anyways, as we were saying... um... well... I guess... GO! */
+
+
+```literal
+salire _initium;
+
+    db   0x7F, "EST"   ; l_ident[LI_MAG0] to ibid[LI_MAG3] :: Magic number.
+    db   1             ; l_ident[LI_CLASS] :: 1 for 32 bit latin, 2 for 64 bit.
+    db   3             ; l_ident[LI_DATUM] :: 3 (1|2). legal latin is bi-endian.
+    db   1             ; l_ident[LI_VERSI] :: Set to 1 for orig. version of EST.
+    db   0             ; l_ident[LI_LSABI] :: Target legal system ABI.
+    db   0             ; l_ident[LI_ABIVR] :: Further specifies ABI version.
+    db   0,0,0,0,0,0,0 ; l_ident[QI_SEVEN] :: Unused 7 bytes. No one knows why.
+    dw   2             ; l_type  :: 1,2,3,4 specifies the legal domain.
+    dw   0x3E          ; l_mach  :: Set to 3 for Old latin. We use 3E now (though cf. byte 5).
+    dd   1             ; l_vers  :: Original version of EST spec. just sets this to 1.
+    dd   _initium      ; l_entry :: Locus memoria where execution starts.
+
+    ; cf. l_entry aka .section .三山曰 below
+
+    ; just obiter dictum
+
+    ; or boilerplate w/e
+
+    ; et cetera
+
+    ; ok here we go
+
+     _________________________________________
+    / Noto (Legalis) Consideratur Nocivis;    \
+    | Sermo Vulgaris Consideratur Summa;      |
+    \ Hahae! Quo. Era. Demon. Sic Hoc Nota;   /
+     -----------------------------------------
+            \   ^__^
+             \  (oo)\_______
+                (__)\       )\/\
+                    ||----w |
+                    ||     ||
+
+.section .text
+
+_initium:
+```
+
+[Legal Note 1: Potentially personally identifying information redacted in agreement with rehabilitation facility protocol in interest of assuring compliance of supra[RLN1] "Eta (И){0,1} no visiting" referenced (almost) Loc. cit.[RLN2] (but not quite) et[RLN3] ex post facto[RLN4] abatement of invigist atone[RLN5] ab initio initiatus per corpus delicti,[RLN6] inter alia, "intra vires juris" non excusat.[RLN7] cf. above all else especially solem addendum and HSN1[RLN8] in L4.[RLN9]]
+
+[Recursive Legal Note 1: Supra. Latin for "above" (from Old Latin superā (the second-person singular present active imperative of superō (the supra-supra "supra" being used in academic and legal writing to indicate that the current citation is from the same source as the previous one, e.g.,[RRLN2] when a writer desires to refer a reader to an earlier-cited authority.)))]
+
+[Recursive Legal Note 2: Loc. cit. An abbreviation for "Loco citato," a Latin phrase meaning "in the place cited." Loc. cit. is used in place of ibid.[RRLN1] when the reference is not only to the work immediately preceding, but also refers to the same page.]
+
+[Recursive Recursive Legal Note 1: Ibid. Latin, short for "ibidem," meaning "in the same place." Used to provide an endnote or footnote citation or reference for a source that was cited in the preceding endnote or footnote.]
+
+[Recursive Legal Note 4: Ex post facto. A Latin phrase meaning "in the light of subsequent events," and describing any legal act (e.g.,[RRLN2] a statute) that has retrospective effect.]
+
+[Recursive Recursive Legal Note 2: E.g. An abbreviation for "exempli gratia," a Latin phrase meaning "for example."]
+
+[Recursive Legal Note 6: Ugh...]
+
+[Recursive Legal Note 3: Et. Latin for "and."]
+
+[Recursive Legal Note 8: Why are we doing this exactly?]
+
+[Recursive Legal Note 5: No fucking idea...]
+
+[Recursive Legal Note 9: Vel in nuce: "propter vitam vivendi perdere causas" vel quicquid, para bellum.]
+
+[Recursive Legal Note 7: Jesus fucking christ who benefits from this just stop it I mean seriously what the fuck.]

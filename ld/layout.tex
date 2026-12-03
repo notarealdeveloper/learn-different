@@ -1,0 +1,193 @@
+\usepackage[
+  inner=28mm,outer=35mm,top=27mm,bottom=29mm,
+  headheight=16pt,headsep=5mm,footskip=18pt
+]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{calligra}
+\usepackage{aurical}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr}
+\usepackage[newparttoc]{titlesec}
+\usepackage{tocloft}
+\usepackage{fvextra}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\newcommand{\ProseFallbacks}{}
+\IfFontExistsTF{Noto Serif CJK TC}{%
+  \appto\ProseFallbacks{"Noto Serif CJK TC:mode=harf;axis={wght=400}",}%
+}{}
+\IfFontExistsTF{Noto Serif Gurmukhi}{%
+  \appto\ProseFallbacks{"Noto Serif Gurmukhi:mode=harf;script=guru",}%
+}{}
+\directlua{
+  local fonts = {
+    "Noto Serif Hebrew:mode=harf;script=hebr",
+    "Noto Sans Arabic:mode=harf;script=arab",
+    "DejaVu Sans:mode=harf",
+    "Noto Sans Mono CJK TC:mode=harf",
+    "Noto Sans Phoenician:mode=harf",
+    "Unifont:mode=harf",
+    "Unifont Upper:mode=harf"
+  }
+  luaotfload.add_fallback("radicalize-prose", {\ProseFallbacks table.unpack(fonts)})
+  luaotfload.add_fallback("radicalize-literal", fonts)
+}
+\setmainfont{EBGaramond}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,
+  BoldItalicFont=*-SemiBoldItalic,
+  Numbers=OldStyle,
+  RawFeature={fallback=radicalize-prose}
+]
+\setmonofont[RawFeature={fallback=radicalize-literal}]{DejaVu Sans Mono}
+
+\definecolor{DossierInk}{HTML}{25201D}
+\definecolor{DossierAccent}{HTML}{763C35}
+\definecolor{DossierMuted}{HTML}{60534D}
+\definecolor{DossierRule}{HTML}{BEA9A0}
+\AtBeginDocument{\color{DossierInk}}
+\hypersetup{
+  pdftitle={Radicalize! A Work of Faction},
+  pdfauthor={J[AUTHOR-REDACTED]},
+  colorlinks=true,
+  linkcolor=DossierInk,
+  urlcolor=DossierAccent
+}
+\urlstyle{same}
+
+\linespread{1.08}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000
+\widowpenalty=5000
+
+\newcommand{\Folio}{%
+  {\small\color{DossierMuted}\addfontfeatures{Numbers={Lining,Monospaced}}\thepage}%
+}
+\newcommand{\RunningHead}[1]{{\small\itshape\color{DossierMuted}#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\Folio}
+\fancyhead[RE]{\RunningHead{Radicalize}}
+\fancyhead[LO]{\RunningHead{\nouppercase{\leftmark}}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\Folio}%
+}
+
+\newcommand{\DivisionLabel}[1]{%
+  {\small\scshape\addfontfeatures{LetterSpace=9}\color{DossierAccent}#1}%
+}
+\titleformat{\part}[display]
+  {\normalfont\centering}
+  {\DivisionLabel{\partname\enspace\thepart}}
+  {12pt}{\fontsize{45}{50}\selectfont}
+  [\vspace{12pt}{\color{DossierRule}\rule{32pt}{0.45pt}}]
+\titleformat{\chapter}[display]
+  {\normalfont\raggedright}
+  {\DivisionLabel{\chaptername\enspace\thechapter}}
+  {9pt}{\fontsize{35}{38}\selectfont}
+  [\vspace{6pt}{\color{DossierRule}\titlerule[0.45pt]}]
+\titlespacing*{\chapter}{0pt}{25pt}{23pt}
+\titleformat{\section}
+  {\normalfont\raggedright\fontsize{17}{20}\selectfont\bfseries\color{DossierAccent}}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{5pt}
+
+\setcounter{tocdepth}{0}
+\setlength{\cftbeforetoctitleskip}{19pt}
+\setlength{\cftaftertoctitleskip}{5pt}
+\renewcommand{\cfttoctitlefont}{\normalfont\fontsize{35}{38}\selectfont}
+\renewcommand{\cftaftertoctitle}{%
+  \par\nobreak\vspace{5pt}\noindent{\color{DossierRule}\rule{\linewidth}{0.45pt}}%
+}
+\setlength{\cftbeforepartskip}{11pt}
+\setlength{\cftbeforechapskip}{0pt}
+\cftsetindents{part}{0pt}{2.1em}
+\cftsetindents{chapter}{0pt}{2.1em}
+\renewcommand{\cftpartfont}{\bfseries\color{DossierAccent}}
+\renewcommand{\cftpartpagefont}{\cftchappagefont}
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\small\color{DossierMuted}\addfontfeatures{Numbers={Lining,Monospaced}}}
+\renewcommand{\cftchapdotsep}{\cftnodots}
+
+\newenvironment{DocumentInset}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\rightmargin}{1.1em}%
+    \setlength{\topsep}{3pt}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item\relax
+}{\end{list}}
+\newcommand{\DocumentItem}[2]{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{2em}%
+    \setlength{\labelwidth}{1.7em}%
+    \setlength{\labelsep}{0.3em}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \renewcommand{\makelabel}[1]{\color{DossierMuted}##1\hfil}%
+  }%
+  \item[#1] #2%
+  \end{list}%
+}
+\newcommand{\DocumentGoal}[1]{\par\addvspace{6pt}\textbf{#1}\par\nobreak}
+\newcommand{\DocumentRTL}[1]{\hbox{\textdir TRT #1}}
+\newcommand{\DocumentAttribution}[1]{%
+  \par\nopagebreak[3]{\small\itshape\color{DossierMuted}#1\par}%
+}
+\newcommand{\DocumentLine}[2]{%
+  \par\begingroup
+  \raggedright
+  \setlength{\parskip}{0pt}%
+  \hangindent=\dimexpr1em+#1\fontdimen2\font\relax
+  \noindent\hspace*{#1\fontdimen2\font}#2\par
+  \endgroup
+}
+\newenvironment{DocumentColumns}{%
+  \par\noindent\small
+  \renewcommand{\arraystretch}{1.1}%
+  \begin{tabular}{@{}p{0.40\linewidth}@{\hspace{0.04\linewidth}}p{0.56\linewidth}@{}}%
+}{\end{tabular}\par}
+
+\newcommand{\DocumentMono}{\fontsize{9}{11.5}\selectfont}
+\newcommand{\DocumentCompact}{\fontsize{7.6}{9.7}\selectfont}
+\DefineVerbatimEnvironment{DocumentBlock}{Verbatim}{
+  fontsize=\DocumentMono,
+  frame=leftline,
+  framesep=7pt,
+  framerule=0.45pt,
+  rulecolor=\color{DossierRule},
+  xleftmargin=1.25em,
+  breaklines=true,
+  breaksymbolleft={},
+  breaksymbolright={}
+}
+\newcommand{\DocumentRule}{%
+  \par\addvspace{0.7\baselineskip}%
+  \hbox to \linewidth{\hfil\color{DossierAccent}\rule{27pt}{0.45pt}\hfil}%
+  \nobreak\addvspace{0.7\baselineskip}%
+}
+\newcommand{\redacted}[1]{%
+  {\setlength{\fboxsep}{0pt}\colorbox{black}{\strut\phantom{#1}}}%
+}
+\newcommand{\RedactionMarker}[1]{{\footnotesize\color{DossierAccent}#1}}
+
+% Suppress a source heading when the chapter opener already carries its title.
+\ExplSyntaxOn
+\NewDocumentCommand{\OpeningHeading}{m}{
+  \str_if_eq:eeF {\str_casefold:n {#1}} {\str_casefold:V \CurrentChapterTitle}
+    {\par\noindent{\large\itshape\color{DossierAccent}#1}\par\nobreak}
+}
+\ExplSyntaxOff

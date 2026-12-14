@@ -32,3 +32,7 @@ develop: build
 
 uninstall:
 	rm -f -- "$(docdir)/radicalize.pdf"
+
+
+.PHONY: db
+db: ; @cat -- README.md
